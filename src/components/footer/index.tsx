@@ -211,6 +211,25 @@ const Footer: React.FC = () => {
           © {currentYear} All Rights Reserved by Freedom Rising USA - A 501(c)(3) Non-Profit
           Organization
         </p>
+        <p className="mt-2">
+          Supported by{' '}
+          <a
+            href="https://freeforcharity.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-orange-500 transition-colors"
+          >
+            Free For Charity
+          </a>
+          {' | '}
+          <a
+            href="https://github.com/FreeForCharity/FFC-EX-freedomrisingusa.org#manage-this-site"
+            rel="noopener"
+            className="underline hover:text-orange-500 transition-colors"
+          >
+            Manage this site
+          </a>
+        </p>
       </div>
     </footer>
   )
