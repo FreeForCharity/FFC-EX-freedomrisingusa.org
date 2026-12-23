@@ -98,7 +98,7 @@ Comprehensive tests are available in `tests/google-tag-manager.spec.ts`:
 
 ```bash
 # Run GTM tests
-npm run test:e2e -- tests/google-tag-manager.spec.ts
+pnpm run test:e2e tests/google-tag-manager.spec.ts
 ```
 
 Test coverage includes:
@@ -113,10 +113,10 @@ Test coverage includes:
 
 ### GitHub Pages Deployment
 
-The site automatically deploys to GitHub Pages via `.github/workflows/nextjs.yml`. The GTM implementation works on both:
+The site automatically deploys to GitHub Pages via `.github/workflows/deploy.yml`. The GTM implementation works on both:
 
-1. **Custom domain**: https://www.ffcworkingsite1.org
-2. **GitHub Pages**: https://freeforcharity.github.io/FFC_Single_Page_Template/
+1. **Custom domain**: https://freedomrisingusa.org
+2. **GitHub Pages**: https://freeforcharity.github.io/FFC-EX-freedomrisingusa.org/
 
 The GTM ID is hardcoded in the component, so no additional configuration is needed for deployment.
 
@@ -126,7 +126,7 @@ To test GTM locally:
 
 ```bash
 # Start development server
-npm run dev
+pnpm run dev
 ```
 
 The GTM script will load automatically with the configured GTM ID.

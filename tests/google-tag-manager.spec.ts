@@ -25,12 +25,13 @@ test.describe('Google Tag Manager Integration', () => {
   test('should load GTM script with correct ID', async ({ page }) => {
     await page.goto('/')
 
-    // Check for GTM script element
-    const gtmScript = await page.locator('script[id="gtm-script"]').count()
-    expect(gtmScript).toBeGreaterThan(0)
+    // The GTM <Script> uses Next.js strategy="lazyOnload", so the element is
+    // injected client-side after load. Wait for it instead of counting immediately.
+    const gtmScript = page.locator('script[id="gtm-script"]')
+    await expect(gtmScript).toHaveCount(1)
 
     // Verify script contains GTM initialization code
-    const scriptContent = await page.locator('script[id="gtm-script"]').innerHTML()
+    const scriptContent = await gtmScript.innerHTML()
     expect(scriptContent).toContain('googletagmanager.com/gtm.js')
     expect(scriptContent).toContain('dataLayer')
   })
@@ -118,19 +119,17 @@ test.describe('Google Tag Manager Integration', () => {
 
 test.describe('Google Tag Manager Configuration', () => {
   test('should load GTM script with hardcoded ID', async ({ page }) => {
-    // This test verifies that GTM loads with the hardcoded ID GTM-TQ5H8HPR
+    // This test verifies that GTM loads with the hardcoded ID GTM-K46LNVH2
     // The GTM_ID is hardcoded in the component (not from environment variable)
 
     await page.goto('/')
 
-    // GTM script should always be present with the hardcoded ID
-    const gtmScript = await page.locator('script[id="gtm-script"]').count()
-
-    // Script should be present
-    expect(gtmScript).toBeGreaterThan(0)
+    // strategy="lazyOnload" injects the script after load; wait for it.
+    const gtmScript = page.locator('script[id="gtm-script"]')
+    await expect(gtmScript).toHaveCount(1)
 
     // Verify the script contains the correct GTM ID
-    const scriptContent = await page.locator('script[id="gtm-script"]').innerHTML()
-    expect(scriptContent).toContain('GTM-TQ5H8HPR')
+    const scriptContent = await gtmScript.innerHTML()
+    expect(scriptContent).toContain('GTM-K46LNVH2')
   })
 })

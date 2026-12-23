@@ -1,5 +1,9 @@
 import React from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
+import ParadeCountdown from '@/components/ui/ParadeCountdown'
+import ParadeDate from '@/components/ui/ParadeDate'
+import { assetPath } from '@/lib/assetPath'
 
 const Events = () => {
   return (
@@ -27,6 +31,22 @@ const Events = () => {
             </p>
           </div>
 
+          <figure className="max-w-[800px] mx-auto mb-8">
+            <Image
+              src={assetPath('/Images/Parade-2026.webp')}
+              alt="An inflatable bald eagle wearing an Uncle Sam hat rides atop a truck down South Allen Street, with crowds lining the sidewalks, during the 2026 Independence Day Parade in State College"
+              width={993}
+              height={658}
+              className="w-full h-auto rounded-lg shadow-lg"
+              loading="lazy"
+            />
+            <figcaption className="text-center text-[16px] text-gray-600 mt-3" id="lato-font">
+              The 2026 Independence Day Parade on South Allen Street in downtown State College
+            </figcaption>
+          </figure>
+
+          <ParadeCountdown />
+
           <div className="bg-[#002868] text-white rounded-lg p-8 mb-8 max-w-[800px] mx-auto">
             <h3 className="text-[28px] font-[500] mb-6 text-center" id="faustina-font">
               Parade Information
@@ -34,7 +54,9 @@ const Events = () => {
             <div className="space-y-4 text-[18px]" id="lato-font">
               <div className="flex items-start gap-4">
                 <span className="font-[700] min-w-[100px]">Date:</span>
-                <span>July 4th (Annual)</span>
+                <span>
+                  <ParadeDate />
+                </span>
               </div>
               <div className="flex items-start gap-4">
                 <span className="font-[700] min-w-[100px]">Location:</span>
@@ -59,6 +81,13 @@ const Events = () => {
                 id="lato-font"
               >
                 Register to Participate
+              </Link>
+              <Link
+                href="/#donate"
+                className="inline-block bg-[#F5C045] text-[#002868] px-8 py-3 rounded-full text-[18px] font-[600] hover:bg-[#e0ad33] transition-colors"
+                id="lato-font"
+              >
+                Donate to the Parade
               </Link>
             </div>
           </div>

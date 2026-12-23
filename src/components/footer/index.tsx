@@ -11,7 +11,11 @@ import { FaXTwitter } from 'react-icons/fa6'
 const Footer: React.FC = () => {
   const currentYear = React.useMemo(() => new Date().getFullYear(), [])
   const socialLinks = [
-    { icon: FaFacebookF, href: 'https://www.facebook.com/freedomrisingusa', label: 'Facebook' },
+    {
+      icon: FaFacebookF,
+      href: 'https://www.facebook.com/people/Freedom-Rising-USA/61586331055577/',
+      label: 'Facebook',
+    },
     { icon: FaXTwitter, href: 'https://x.com/USFreedomRising', label: 'X (Twitter)' },
     {
       icon: FaLinkedinIn,
@@ -58,6 +62,14 @@ const Footer: React.FC = () => {
               {
                 name: 'Parade Brief',
                 href: '/parade-brief',
+              },
+              {
+                name: 'Fundraising',
+                href: '/fundraising',
+              },
+              {
+                name: 'In the News',
+                href: '/in-the-news',
               },
             ].map((link) => (
               <li key={link.name}>
@@ -157,17 +169,17 @@ const Footer: React.FC = () => {
             </div>
 
             <a
-              href="https://www.google.com/maps/search/?api=1&query=State+College+PA+16803"
+              href="https://www.google.com/maps/search/?api=1&query=1950+Pine+Hall+Rd+Suite+90+State+College+PA+16801"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Open address in Google Maps"
+              aria-label="Address: 1950 Pine Hall Rd Suite 90, State College, PA 16801, open in Google Maps"
               className="flex items-start gap-3 hover:opacity-80 transition-opacity"
             >
               <MapPin className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-[500] text-[22px]">Address</p>
                 <p className="font-[500] text-[16px]" id="aria-font">
-                  State College, PA 16803
+                  1950 Pine Hall Rd Suite 90, State College, PA 16801
                 </p>
               </div>
             </a>
@@ -198,6 +210,25 @@ const Footer: React.FC = () => {
         <p>
           © {currentYear} All Rights Reserved by Freedom Rising USA - A 501(c)(3) Non-Profit
           Organization
+        </p>
+        <p className="mt-2">
+          Supported by{' '}
+          <a
+            href="https://freeforcharity.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-orange-500 transition-colors"
+          >
+            Free For Charity
+          </a>
+          {' | '}
+          <a
+            href="https://github.com/FreeForCharity/FFC-EX-freedomrisingusa.org#manage-this-site"
+            rel="noopener"
+            className="underline hover:text-orange-500 transition-colors"
+          >
+            Manage this site
+          </a>
         </p>
       </div>
     </footer>
