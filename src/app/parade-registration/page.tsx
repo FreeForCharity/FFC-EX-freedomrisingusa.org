@@ -1,10 +1,12 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { paradeRegistration } from '@/data/parade-registration'
+
+const { year, dateLabel, times, route, deadline, formUrl } = paradeRegistration
 
 export const metadata: Metadata = {
   title: 'Parade Registration - Central Pennsylvania Independence Day Parade',
-  description:
-    'Registration information, rules, and regulations for the 2026 Central Pennsylvania 250th Independence Day Parade.',
+  description: `Registration information, rules, and regulations for the ${year} Central Pennsylvania Independence Day Parade.`,
 }
 
 export default function ParadeRegistration() {
@@ -14,17 +16,16 @@ export default function ParadeRegistration() {
       <div className="bg-[#002868] text-white py-12">
         <div className="container mx-auto px-4 max-w-[900px] text-center">
           <h1 className="text-3xl md:text-4xl font-bold mb-4" id="faustina-font">
-            Central Pennsylvania Independence Day Parade Registration
+            {year} Central Pennsylvania Independence Day Parade Registration
           </h1>
           <p className="text-lg md:text-xl opacity-90" id="lato-font">
-            Line up for the 2026 Central Pennsylvania 250th Independence Day Parade will start at
-            10:00 AM on North and South Burrowes Street. The parade will step off at 11:00 AM Sharp
-            and travel backwards up College Avenue for 6 blocks to the Shortlidge Road/Garner Street
-            intersection.
+            The {year} parade is planned for {dateLabel} in State College.{' '}
+            {times ?? 'Lineup and step-off times will be posted here once they are confirmed.'}{' '}
+            {route ?? 'The parade route will be posted here too.'}
           </p>
           <div className="mt-8">
             <a
-              href="https://docs.google.com/forms/d/1nOd0d2YLu6hleTL221UL-ULlrw4A0SqLqiNAHwD-G5Y/viewform"
+              href={formUrl}
               className="inline-block bg-[#BF0A30] text-white px-10 py-4 rounded-full text-lg font-semibold hover:bg-[#a00828] transition-colors"
               id="lato-font"
               target="_blank"
@@ -77,9 +78,10 @@ export default function ParadeRegistration() {
             <div className="border-l-4 border-[#BF0A30] pl-4 bg-red-50 p-4 rounded-r-lg">
               <p className="font-semibold">
                 First priority for a spot in the parade will be given to groups who register by the
-                deadline. Late registrations are not guaranteed a spot in the parade. To be
-                guaranteed a spot in the parade, all entries must be received no later than June 22,
-                2026.
+                deadline. Late registrations are not guaranteed a spot in the parade.{' '}
+                {deadline
+                  ? `To be guaranteed a spot in the parade, all entries must be received no later than ${deadline}.`
+                  : `The ${year} deadline will be posted here once it is set.`}
               </p>
             </div>
 
@@ -207,9 +209,8 @@ export default function ParadeRegistration() {
           </h2>
           <div className="text-gray-700 space-y-4" id="lato-font">
             <p>
-              You will hear from our Parade Committee by June 30th. The parade will begin at 11 AM
-              with main start on the 100 block of Burrowes Street. You will receive notification for
-              your group prior to start.
+              You will hear from our Parade Committee before parade day with the lineup details for
+              your group.
             </p>
             <p>
               Please email DJ Watkins, Parade Director, with parade questions at{' '}
@@ -230,7 +231,7 @@ export default function ParadeRegistration() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="https://docs.google.com/forms/d/1nOd0d2YLu6hleTL221UL-ULlrw4A0SqLqiNAHwD-G5Y/viewform"
+              href={formUrl}
               className="inline-block bg-[#BF0A30] text-white px-10 py-4 rounded-full text-lg font-semibold hover:bg-[#a00828] transition-colors"
               id="lato-font"
               target="_blank"

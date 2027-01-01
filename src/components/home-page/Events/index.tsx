@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import ParadeCountdown from '@/components/ui/ParadeCountdown'
 import ParadeDate from '@/components/ui/ParadeDate'
+import { paradeRegistration } from '@/data/parade-registration'
 import { assetPath } from '@/lib/assetPath'
 
 const Events = () => {
@@ -64,7 +65,7 @@ const Events = () => {
               </div>
               <div className="flex items-start gap-4">
                 <span className="font-[700] min-w-[100px]">Time:</span>
-                <span>Line up at 10:00 AM, the parade steps off at 11:00 AM sharp</span>
+                <span>{paradeRegistration.times ?? 'To be announced'}</span>
               </div>
             </div>
             <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
